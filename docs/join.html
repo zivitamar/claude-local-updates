@@ -26,11 +26,12 @@
 <div class="c" id="app">
   <div class="i">📱</div>
   <h1 id="title">חיבור הטלפון לחשבון Claude שלך</h1>
-  <p>התחבר כאן ל-Claude, והאישור יישלח לטלפון שיצר את הכתובת.</p>
+  <p>התחבר ל-Claude, והטלפון שיצר את הכתובת יתחבר לבד.</p>
   <div class="step"><span class="n">1</span><b>התחבר ל-Claude</b>
-    <button id="go">התחבר עם Claude</button>
+    <button id="go">התחבר עם Claude — הטלפון יתחבר לבד</button>
+    <p style="font-size:13px;margin-top:10px"><a href="#" id="manual" style="color:#a8a49c">במכשיר הזה אין Claude מקומי? התחבר והדבק קוד</a></p>
   </div>
-  <div class="step"><span class="n">2</span><b>הדבק את הקוד ש-Claude הציג</b>
+  <div class="step" style="display:none"><span class="n">2</span><b>הדבק את הקוד ש-Claude הציג</b>
     <p>אחרי ההתחברות Claude מציג קוד עם כפתור העתקה. העתק וחזור לכאן — הקוד יישלח לבד.</p>
     <input id="code" placeholder="הקוד מ-Claude" autocomplete="off" spellcheck="false">
     <button id="send" disabled>שלח לטלפון</button>
@@ -53,16 +54,11 @@
     '&scope=' + encodeURIComponent(SCOPE) + '&code_challenge=' + encodeURIComponent(ch) + '&code_challenge_method=S256&state=' + encodeURIComponent(st);
   var authUrl = function (redirect) { return 'https://claude.ai/oauth/authorize?code=true&client_id=' + CLIENT + '&response_type=code&redirect_uri=' + encodeURIComponent(redirect) +
     '&scope=' + encodeURIComponent(SCOPE) + '&code_challenge=' + encodeURIComponent(ch) + '&code_challenge_method=S256&state=' + encodeURIComponent(st); };
-  // Claude Local runs on this computer: its catcher takes Claude's answer and sends it to the phone by itself — nothing to paste
-  var auto = false;
-  fetch('http://localhost:54545/ping', { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (j) {
-    if (!j || !j.ok) return; auto = true;
-    document.querySelectorAll('.step')[1].style.display = 'none';
-    $('go').textContent = 'התחבר עם Claude — הטלפון יתחבר לבד';
-    msg('Claude מקומי פועל במחשב הזה: אחרי ההתחברות הטלפון מתחבר לבד.');
-  }).catch(function () { });
   var sent = false;
-  $('go').onclick = function () { if (auto) { location.href = authUrl(PC_REDIRECT); return; } window.open(authUrl(REDIRECT), '_blank', 'noopener'); msg('אחרי ההתחברות העתק את הקוד וחזור לכאן.'); };
+  // the main way: Claude Local on this computer takes Claude's answer and sends it to the phone by itself (nothing to paste)
+  $('go').onclick = function () { location.href = 'http://localhost:54545/start?c=' + encodeURIComponent(ch) + '&s=' + encodeURIComponent(st); };
+  // a device without Claude Local: Claude shows a code, paste it below
+  $('manual').onclick = function (e) { e.preventDefault(); document.querySelectorAll('.step')[1].style.display = ''; window.open(authUrl(REDIRECT), '_blank', 'noopener'); msg('אחרי ההתחברות העתק את הקוד וחזור לכאן.'); };
   var clean = function (v) { return String(v || '').trim().replace(/\s+/g, ''); };
   var valid = function (v) { v = clean(v); return v.length > 10 && (v.indexOf('#') < 0 || v.split('#')[1] === st); };
   $('code').oninput = function () { $('send').disabled = !valid(this.value); };
