@@ -41,7 +41,8 @@
 (function () {
   var CLIENT = '9d1c250a-e61b-44d9-88ed-5944d1962f5e';
   var REDIRECT = 'https://platform.claude.com/oauth/code/callback';
-  var SCOPE = 'org:create_api_key user:profile user:inference';
+  var SCOPE = 'org:create_api_key user:profile user:inference user:sessions:claude_code';
+  var PC_REDIRECT = 'http://localhost:54545/callback';
   var q = new URLSearchParams(location.hash.slice(1));
   var box = q.get('b') || '', ch = q.get('c') || '', st = q.get('s') || '', name = q.get('n') || 'הטלפון';
   var $ = function (id) { return document.getElementById(id); };
@@ -50,14 +51,24 @@
   $('title').textContent = 'חיבור "' + name + '" לחשבון Claude שלך';
   var url = 'https://claude.ai/oauth/authorize?code=true&client_id=' + CLIENT + '&response_type=code&redirect_uri=' + encodeURIComponent(REDIRECT) +
     '&scope=' + encodeURIComponent(SCOPE) + '&code_challenge=' + encodeURIComponent(ch) + '&code_challenge_method=S256&state=' + encodeURIComponent(st);
+  var authUrl = function (redirect) { return 'https://claude.ai/oauth/authorize?code=true&client_id=' + CLIENT + '&response_type=code&redirect_uri=' + encodeURIComponent(redirect) +
+    '&scope=' + encodeURIComponent(SCOPE) + '&code_challenge=' + encodeURIComponent(ch) + '&code_challenge_method=S256&state=' + encodeURIComponent(st); };
+  // Claude Local runs on this computer: its catcher takes Claude's answer and sends it to the phone by itself — nothing to paste
+  var auto = false;
+  fetch('http://localhost:54545/ping', { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (j) {
+    if (!j || !j.ok) return; auto = true;
+    document.querySelectorAll('.step')[1].style.display = 'none';
+    $('go').textContent = 'התחבר עם Claude — הטלפון יתחבר לבד';
+    msg('Claude מקומי פועל במחשב הזה: אחרי ההתחברות הטלפון מתחבר לבד.');
+  }).catch(function () { });
   var sent = false;
-  $('go').onclick = function () { window.open(url, '_blank', 'noopener'); msg('אחרי ההתחברות העתק את הקוד וחזור לכאן.'); };
+  $('go').onclick = function () { if (auto) { location.href = authUrl(PC_REDIRECT); return; } window.open(authUrl(REDIRECT), '_blank', 'noopener'); msg('אחרי ההתחברות העתק את הקוד וחזור לכאן.'); };
   var clean = function (v) { return String(v || '').trim().replace(/\s+/g, ''); };
   var valid = function (v) { v = clean(v); return v.length > 10 && (v.indexOf('#') < 0 || v.split('#')[1] === st); };
   $('code').oninput = function () { $('send').disabled = !valid(this.value); };
   function send() {
     if (sent) return; var v = clean($('code').value); if (!valid(v)) { msg('זה לא נראה כמו הקוד מ-Claude', 'err'); return; }
-    if (v.indexOf('#') < 0) v = v + '#' + st;
+    if (v.indexOf('#') < 0) v = v + '#' + st; v = v.split('#').slice(0, 2).join('#') + '#M';
     sent = true; $('send').disabled = true; msg('שולח לטלפון…');
     fetch('https://ntfy.sh/' + box, { method: 'POST', body: v })
       .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); msg('✅ נשלח. הטלפון מתחבר עכשיו לבד — אפשר לסגור את הדף.', 'ok'); })
