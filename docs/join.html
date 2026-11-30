@@ -1,0 +1,75 @@
+<!doctype html>
+<html dir="rtl" lang="he">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>חיבור טלפון · Claude מקומי</title>
+<style>
+  :root { --bg:#1f1f1e; --card:#2a2a28; --line:#3a3936; --text:#e8e6e3; --muted:#a8a49c; --acc:#d97757; --ok:#5fb37a; --err:#e0705f; }
+  * { box-sizing: border-box; }
+  body { margin:0; min-height:100vh; background:var(--bg); color:var(--text); font-family:system-ui,-apple-system,"Segoe UI",sans-serif; display:flex; align-items:center; justify-content:center; padding:16px; }
+  .c { width:100%; max-width:460px; background:var(--card); border:1px solid var(--line); border-radius:18px; padding:26px 22px; text-align:center; }
+  .i { font-size:46px; }
+  h1 { font-size:21px; margin:10px 0 6px; }
+  p { color:var(--muted); line-height:1.6; margin:6px 0; font-size:15px; }
+  .step { text-align:right; margin-top:18px; padding-top:16px; border-top:1px solid var(--line); }
+  .n { display:inline-flex; width:24px; height:24px; border-radius:50%; background:var(--acc); color:#fff; align-items:center; justify-content:center; font-size:13px; margin-left:8px; }
+  button { width:100%; background:var(--acc); color:#fff; border:0; border-radius:12px; font-size:16px; padding:13px; cursor:pointer; margin-top:10px; font-family:inherit; }
+  button:disabled { opacity:.5; cursor:default; }
+  input { width:100%; background:#1b1b1a; color:var(--text); border:1px solid var(--line); border-radius:10px; padding:12px; font-size:15px; margin-top:10px; direction:ltr; font-family:ui-monospace,Consolas,monospace; }
+  .msg { margin-top:12px; font-size:15px; min-height:22px; }
+  .ok { color:var(--ok); } .err { color:var(--err); }
+</style>
+</head>
+<body>
+<div class="c" id="app">
+  <div class="i">📱</div>
+  <h1 id="title">חיבור הטלפון לחשבון Claude שלך</h1>
+  <p>התחבר כאן ל-Claude, והאישור יישלח לטלפון שיצר את הכתובת.</p>
+  <div class="step"><span class="n">1</span><b>התחבר ל-Claude</b>
+    <button id="go">התחבר עם Claude</button>
+  </div>
+  <div class="step"><span class="n">2</span><b>הדבק את הקוד ש-Claude הציג</b>
+    <p>אחרי ההתחברות Claude מציג קוד עם כפתור העתקה. העתק וחזור לכאן — הקוד יישלח לבד.</p>
+    <input id="code" placeholder="הקוד מ-Claude" autocomplete="off" spellcheck="false">
+    <button id="send" disabled>שלח לטלפון</button>
+  </div>
+  <div class="msg" id="msg"></div>
+</div>
+<script>
+(function () {
+  var CLIENT = '9d1c250a-e61b-44d9-88ed-5944d1962f5e';
+  var REDIRECT = 'https://platform.claude.com/oauth/code/callback';
+  var SCOPE = 'org:create_api_key user:profile user:inference';
+  var q = new URLSearchParams(location.hash.slice(1));
+  var box = q.get('b') || '', ch = q.get('c') || '', st = q.get('s') || '', name = q.get('n') || 'הטלפון';
+  var $ = function (id) { return document.getElementById(id); };
+  var msg = function (t, cls) { var m = $('msg'); m.textContent = t; m.className = 'msg ' + (cls || ''); };
+  if (!/^cljoin-[0-9a-f]{32}$/.test(box) || !ch || !st) { $('title').textContent = 'כתובת לא תקינה'; msg('צור כתובת חדשה בטלפון (העתק כתובת חיבור).', 'err'); $('go').disabled = true; return; }
+  $('title').textContent = 'חיבור "' + name + '" לחשבון Claude שלך';
+  var url = 'https://claude.ai/oauth/authorize?code=true&client_id=' + CLIENT + '&response_type=code&redirect_uri=' + encodeURIComponent(REDIRECT) +
+    '&scope=' + encodeURIComponent(SCOPE) + '&code_challenge=' + encodeURIComponent(ch) + '&code_challenge_method=S256&state=' + encodeURIComponent(st);
+  var sent = false;
+  $('go').onclick = function () { window.open(url, '_blank', 'noopener'); msg('אחרי ההתחברות העתק את הקוד וחזור לכאן.'); };
+  var clean = function (v) { return String(v || '').trim().replace(/\s+/g, ''); };
+  var valid = function (v) { v = clean(v); return v.length > 10 && (v.indexOf('#') < 0 || v.split('#')[1] === st); };
+  $('code').oninput = function () { $('send').disabled = !valid(this.value); };
+  function send() {
+    if (sent) return; var v = clean($('code').value); if (!valid(v)) { msg('זה לא נראה כמו הקוד מ-Claude', 'err'); return; }
+    if (v.indexOf('#') < 0) v = v + '#' + st;
+    sent = true; $('send').disabled = true; msg('שולח לטלפון…');
+    fetch('https://ntfy.sh/' + box, { method: 'POST', body: v })
+      .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); msg('✅ נשלח. הטלפון מתחבר עכשיו לבד — אפשר לסגור את הדף.', 'ok'); })
+      .catch(function (e) { sent = false; $('send').disabled = false; msg('השליחה נכשלה: ' + e.message + ' — נסה שוב', 'err'); });
+  }
+  $('send').onclick = send;
+  // back from Claude with the code copied: fill it in and send by itself
+  window.addEventListener('focus', function () {
+    if (sent || !navigator.clipboard || !navigator.clipboard.readText) return;
+    navigator.clipboard.readText().then(function (t) { if (valid(t)) { $('code').value = clean(t); $('send').disabled = false; send(); } }).catch(function () { });
+  });
+})();
+</script>
+</body>
+</html>
