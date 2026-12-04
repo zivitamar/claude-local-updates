@@ -1,0 +1,36 @@
+{
+  "schema": 1,
+  "product": "Claude Local",
+  "version": "1.0.0",
+  "build": "20261204-1057",
+  "publishedAt": "2026-12-04T10:58:06.796Z",
+  "notes": "Managers stages 2-3: one durable record per project and a supervisor in code (engine 2, off by default); kill, limit, stuck and duplicate tests",
+  "app": {
+    "file": "claude-local-app-20261204-1057.zip",
+    "sha256": "7c8c786b414bea9257e568159e27b7db5e09b18b7f2d7c6158a0d9c4f9f9c8be",
+    "size": 18782551
+  },
+  "shell": {
+    "id": "73b5a96b8aa877f7",
+    "win32": {
+      "file": "claude-local-shell-73b5a96b8aa877f7-win32-x64.tgz",
+      "sha256": "ffd51f1eb72fc24272be41097b2f7ef71968cde0e6f433ecaa9eab2697195cf3",
+      "size": 151271050,
+      "url": "https://github.com/zivitamar/claude-local-updates/releases/download/v20261129-1338/claude-local-shell-73b5a96b8aa877f7-win32-x64.tgz"
+    },
+    "linux": {
+      "file": "claude-local-shell-73b5a96b8aa877f7-linux-x64.tgz",
+      "sha256": "7871e3c1a9a369b293a54d866374d25979cae97d6ab37244d56965b2ac4a4681",
+      "size": 138534580,
+      "url": "https://github.com/zivitamar/claude-local-updates/releases/download/v20261129-1338/claude-local-shell-73b5a96b8aa877f7-linux-x64.tgz"
+    }
+  },
+  "apk": {
+    "file": "claude-local-20261130-1910.apk",
+    "sha256": "e69f9ef73e2901e77e2df7b5079ca0d8408a8c22484f2386d95ea63d64adbb83",
+    "size": 10639654,
+    "versionCode": 480670,
+    "versionName": "1.0.0+20261130-1910"
+  },
+  "sig": "fa5hFYS2V9UQefpNbJ/thRVsXBSy1y6ZABu6O4yIUoKXpbUNst+MVje3WJAT+9wEUJh1q5AfqF0gV1M4pUXPAg=="
+}
