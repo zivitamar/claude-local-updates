@@ -1,0 +1,36 @@
+{
+  "schema": 1,
+  "product": "Claude Local",
+  "version": "1.0.0",
+  "build": "20261211-1327",
+  "publishedAt": "2026-12-11T13:27:08.076Z",
+  "notes": "Eye opens every project: Android apps (Expo/RN/Flutter/native/APK) on the emulator inside the app, sites open index.html, a failure always shows the reason + retry + every other part; share_invite to the owner while on his allocation goes through share_with_owner",
+  "app": {
+    "file": "claude-local-app-20261211-1327.zip",
+    "sha256": "0ddb1f132951fbcc91cf3354e74a93ab973e6704e2dc276c0d359fd16c050937",
+    "size": 17553435
+  },
+  "shell": {
+    "id": "da6c75b78fb89a0b",
+    "win32": {
+      "file": "claude-local-shell-da6c75b78fb89a0b-win32-x64.tgz",
+      "sha256": "b0fbe6c05ff88a07e6ba7423b930dded03614f1f3fd7edf1b1e3b6eb082752c9",
+      "size": 183796695,
+      "url": "https://github.com/zivitamar/claude-local-updates/releases/download/v20261208-1823/claude-local-shell-da6c75b78fb89a0b-win32-x64.tgz"
+    },
+    "linux": {
+      "file": "claude-local-shell-da6c75b78fb89a0b-linux-x64.tgz",
+      "sha256": "54d22bb8110edbc541c7383e0914cb268a59a07fcbd4ee18ae9cab26512978bc",
+      "size": 171050863,
+      "url": "https://github.com/zivitamar/claude-local-updates/releases/download/v20261208-1823/claude-local-shell-da6c75b78fb89a0b-linux-x64.tgz"
+    }
+  },
+  "apk": {
+    "file": "claude-local-20261210-0921.apk",
+    "sha256": "e3a4ec0c78d6fd78a7d8d42c45b634658a035dc1239e399017359264ba79657c",
+    "size": 10641038,
+    "versionCode": 494481,
+    "versionName": "1.0.0+20261210-0921"
+  },
+  "sig": "aMQZiYXIiAyUIQjYc2rLzE1Gtp4rEogATuW0DfliulqfzsWN2XTJMZE9np0Vr0sK/TkvhWHnF8GlDxMSgGOcDA=="
+}
