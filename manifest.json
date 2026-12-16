@@ -1,0 +1,36 @@
+{
+  "schema": 1,
+  "product": "Claude Local",
+  "version": "1.0.0",
+  "build": "20261216-0931",
+  "publishedAt": "2026-12-16T09:31:16.603Z",
+  "notes": "Keepalive task: its own name per Windows user — server1's shared 'Claude Local Keepalive' blocked ai's (access denied), so ai's app stayed in the boot task's session 0",
+  "app": {
+    "file": "claude-local-app-20261216-0931.zip",
+    "sha256": "f335e6ffacf0162ff9c90f37fda08fa02a38d9e7374c6754a544f6c30a42b533",
+    "size": 18646959
+  },
+  "shell": {
+    "id": "b813573f15c13c6d",
+    "win32": {
+      "file": "claude-local-shell-b813573f15c13c6d-win32-x64.tgz",
+      "sha256": "33f3fa3dec68731a9cca542b4025b130667c89f47f998beb9e25d3fcf38a5232",
+      "size": 154408172,
+      "url": "https://github.com/zivitamar/claude-local-updates/releases/download/v20261216-0931/claude-local-shell-b813573f15c13c6d-win32-x64.tgz"
+    },
+    "linux": {
+      "file": "claude-local-shell-b813573f15c13c6d-linux-x64.tgz",
+      "sha256": "37e77d4c50c1ae9c8542db02b0c1c04b43bff31877e55dc501d6c2d3c879bdc5",
+      "size": 141675455,
+      "url": "https://github.com/zivitamar/claude-local-updates/releases/download/v20261216-0931/claude-local-shell-b813573f15c13c6d-linux-x64.tgz"
+    }
+  },
+  "apk": {
+    "file": "claude-local-20261210-0921.apk",
+    "sha256": "e3a4ec0c78d6fd78a7d8d42c45b634658a035dc1239e399017359264ba79657c",
+    "size": 10641038,
+    "versionCode": 494481,
+    "versionName": "1.0.0+20261210-0921"
+  },
+  "sig": "7He4+ogFUTjfUZliEDf4bIty9pM6ZYoNBpHwrt1yjnW9Gx/TN6JemVzItuQSt2hJfjBJYxl4o0tjtRvVFUzxCg=="
+}
