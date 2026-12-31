@@ -1,0 +1,36 @@
+{
+  "schema": 1,
+  "product": "Claude Local",
+  "version": "1.0.0",
+  "build": "20261231-1120",
+  "publishedAt": "2026-12-31T11:20:45.736Z",
+  "notes": "What the chats run stays on its share of the processor: the server and the session host carry a core limit that everything they start inherits",
+  "app": {
+    "file": "claude-local-app-20261231-1120.zip",
+    "sha256": "4cf9ff567fdb33a63b2d8104e7371dfda0358d791cddd627d6cd089108b1571e",
+    "size": 19596305
+  },
+  "shell": {
+    "id": "1ac80e9ca32ee7ca",
+    "win32": {
+      "file": "claude-local-shell-1ac80e9ca32ee7ca-win32-x64.tgz",
+      "sha256": "dc728dcf1914668196053b938aeb9011d7d31c82f51e4402e16408f930a7b95f",
+      "size": 154961369,
+      "url": "https://github.com/zivitamar/claude-local-updates/releases/download/v20261230-0620/claude-local-shell-1ac80e9ca32ee7ca-win32-x64.tgz"
+    },
+    "linux": {
+      "file": "claude-local-shell-1ac80e9ca32ee7ca-linux-x64.tgz",
+      "sha256": "77b519eaa1963aaf079d64a9634a0d316e71919a8ed49570942532709a40045e",
+      "size": 142228845,
+      "url": "https://github.com/zivitamar/claude-local-updates/releases/download/v20261230-0620/claude-local-shell-1ac80e9ca32ee7ca-linux-x64.tgz"
+    }
+  },
+  "apk": {
+    "file": "claude-local-20261231-1011.apk",
+    "sha256": "0f91721ff15ceaf365c8f135bc52317feedc94ebf6db317d0571326bc6532f85",
+    "size": 10646438,
+    "versionCode": 524771,
+    "versionName": "1.0.0+20261231-1011"
+  },
+  "sig": "vgLnyEAsebtAWvfJ8spT1Yqa4F4YEinDrQbakc/OPlHwNVc53WI/sswYPM9DflH/RanUrqvwviBFMtFOUshQCw=="
+}
